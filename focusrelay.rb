@@ -4,8 +4,8 @@
 class Focusrelay < Formula
   desc "Read and write OmniFocus tasks and projects via AI assistants"
   homepage "https://github.com/deverman/FocusRelayMCP"
-  url "https://github.com/deverman/FocusRelayMCP/releases/download/v0.11.0-beta/focusrelay-0.11.0-beta.tar.gz"
-  sha256 "ebb5a70fd10a52c6ac0e493577799e813b43046e1d3c669ece78ecc2a3973c51"
+  url "https://github.com/deverman/FocusRelayMCP/releases/download/v0.12.0-beta/focusrelay-0.12.0-beta.tar.gz"
+  sha256 "0e2c204c35bdef73e0c8358b5048b437adf2cc1ad4532e69b55e3fd6e609756a"
   license "MIT"
 
   depends_on arch: :arm64
