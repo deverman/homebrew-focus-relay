@@ -18,30 +18,35 @@ class Focusrelay < Formula
 
   def caveats
     <<~EOS
-      ✅ FocusRelayMCP has been installed!
+      ✅ FocusRelay has been installed.
 
-      📍 Binary location: #{opt_bin}/focusrelay
-      🔌 Plugin location: #{pkgshare}/Plugin/FocusRelayBridge.omnijs
+      NEXT STEPS:
 
-      🔄 NEXT STEPS:
+      1. Run guided setup:
+         #{opt_bin}/focusrelay setup
 
-      1. INSTALL the OmniFocus plugin:
-         cp -r #{pkgshare}/Plugin/FocusRelayBridge.omnijs \
-           "$HOME/Library/Containers/com.omnigroup.OmniFocus4/Data/Library/Application Support/Plug-Ins/"
+         Setup verifies the bundled plug-in version, detects every supported
+         OmniFocus plug-in folder, previews the destinations, and asks before
+         copying anything.
 
-      2. RESTART OmniFocus completely (Cmd+Q, then reopen)
+      2. Restart OmniFocus completely (Cmd+Q, then reopen).
 
-      3. CONFIGURE your MCP client:
-         Add to your config: #{opt_bin}/focusrelay serve
+      3. Check that the loaded bridge matches the installed binary:
+         #{opt_bin}/focusrelay setup --check-readiness
 
-      ⚠️  FIRST TIME SETUP:
-      When you run your first query, click "Run Script" in the security dialog.
+      4. Configure your MCP client with the command printed by setup. Add
+         --client claude-code, --client codex, or --client opencode for an
+         example; FocusRelay does not edit client configuration.
 
-      🔄 UPGRADE NOTES:
-      When upgrading, you MUST reinstall the plugin (Step 1 above) to get the latest
-      JavaScript changes. The plugin and binary must stay in sync.
+      FIRST-TIME APPROVAL:
+      When the first query runs, bring OmniFocus to the front and choose
+      "Run Script" if prompted.
 
-      📖 Full documentation: https://github.com/deverman/FocusRelayMCP
+      AFTER UPGRADING:
+      Rerun #{opt_bin}/focusrelay setup and restart OmniFocus so every plug-in
+      copy stays synchronized with the binary.
+
+      Documentation: https://github.com/deverman/FocusRelayMCP
     EOS
   end
 
